@@ -10,6 +10,7 @@ A small Spring Boot service that simulates rider tracking for a logistics platfo
   - `./mvnw test`
 
 The service listens on `http://localhost:8080` by default.
+Swagger UI is available at `http://localhost:8080/swagger-ui/index.html` after startup.
 
 ## API
 
