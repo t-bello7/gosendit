@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rider Tracking Service</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f2ea;
+      --ink: #2b2b2b;
+      --accent: #c85a2a;
+      --card: #ffffff;
+    }
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      background: linear-gradient(135deg, #f5f2ea 0%, #efe7db 60%, #f7f0e6 100%);
+      color: var(--ink);
+    }
+    header {
+      padding: 48px 24px 24px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.02em;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+    main {
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+      max-width: 960px;
+      margin: 0 auto 48px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(34, 28, 20, 0.08);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.4rem;
+    }
+    .list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      line-height: 1.6;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .button.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #5a4c3f;
+      padding-bottom: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rider Tracking Service</h1>
+    <p>
+      This backend simulates live rider tracking for a logistics platform. Trips are created with
+      a start and destination, accept real-time location updates, and expose a current tracking state
+      with distance traveled and ETA. A proof-of-delivery code gates completion so delivery confirmation
+      is required before a trip can close.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>What the service does</h2>
+      <ul class="list">
+        <li>Create trips and store them in memory for fast iteration.</li>
+        <li>Accept location updates and accumulate total distance traveled.</li>
+        <li>Calculate a simple ETA based on remaining distance and observed speed.</li>
+        <li>Require proof-of-delivery before a trip can be completed.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Explore the API</h2>
+      <p>Use Swagger to browse endpoints, payloads, and responses.</p>
+      <div class="actions">
+        <a class="button" href="/swagger-ui/index.html">Open Swagger UI</a>
+        <a class="button secondary" href="/v3/api-docs">Open API JSON</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for a logistics tracking demo. Refresh to see it live.
+  </footer>
+</body>
+</html>
